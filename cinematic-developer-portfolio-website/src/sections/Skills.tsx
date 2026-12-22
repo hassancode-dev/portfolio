@@ -99,7 +99,7 @@ export function Skills() {
                   );
                 })()}
                 {tool.name === "HTML & CSS" && (
-                  <img className="material-tile__logo material-tile__logo--css" src="https://cdn.simpleicons.org/css3/ffffff" alt="" loading="lazy" decoding="async" />
+                  <img className="material-tile__logo material-tile__logo--css" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy" decoding="async" />
                 )}
               </span>
               <span className="material-tile__meta">
