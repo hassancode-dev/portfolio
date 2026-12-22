@@ -61,7 +61,27 @@ export function Skills() {
               onClick={() => activate(i)}
               aria-label={`${tool.name}: ${tool.text}`}
             >
-              <span className="material-tile__visual" aria-hidden="true" />
+              <span className="material-tile__visual" aria-hidden="true">
+                {(() => {
+                  const logos = [
+                    "python", "javascript", "html5", "threedotjs", "webgl", "flask",
+                    "supabase", "openrouter", "chroma", "github", "vercel", "spline",
+                  ];
+                  const logo = logos[i];
+                  return (
+                    <img
+                      className={tool.name === "HTML & CSS" ? "material-tile__logo material-tile__logo--web" : "material-tile__logo"}
+                      src={`https://cdn.simpleicons.org/${logo}/ffffff`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  );
+                })()}
+                {tool.name === "HTML & CSS" && (
+                  <img className="material-tile__logo material-tile__logo--css" src="https://cdn.simpleicons.org/css3/ffffff" alt="" loading="lazy" decoding="async" />
+                )}
+              </span>
               <span className="material-tile__meta">
                 <span className="material-tile__name">{tool.name}</span>
                 <span className="material-tile__material">{tool.material}</span>
