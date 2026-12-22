@@ -79,13 +79,19 @@ export function Skills() {
                 {(() => {
                   const logos = [
                     "python", "javascript", "html5", "threedotjs", "webgl", "flask",
-                    "supabase", "openrouter", "chroma", "github", "vercel", "spline",
+                    "supabase", "openrouter",
+                    "https://www.google.com/s2/favicons?domain=trychroma.com&sz=256",
+                    "github", "vercel",
+                    "https://www.google.com/s2/favicons?domain=spline.design&sz=256",
                   ];
                   const logo = logos[i];
+                  const logoSrc = logo.startsWith("https://")
+                    ? logo
+                    : `https://cdn.simpleicons.org/${logo}/ffffff`;
                   return (
                     <img
                       className={tool.name === "HTML & CSS" ? "material-tile__logo material-tile__logo--web" : "material-tile__logo"}
-                      src={`https://cdn.simpleicons.org/${logo}/ffffff`}
+                      src={logoSrc}
                       alt=""
                       loading="lazy"
                       decoding="async"
