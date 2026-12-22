@@ -56,6 +56,20 @@ export function Skills() {
               className="material-tile"
               data-sample={i}
               onMouseEnter={() => activate(i)}
+              onMouseMove={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                event.currentTarget.style.setProperty("--tile-rx", `${(0.5 - y) * 10}deg`);
+                event.currentTarget.style.setProperty("--tile-ry", `${(x - 0.5) * 10}deg`);
+                event.currentTarget.style.setProperty("--tile-px", `${x * 100}%`);
+                event.currentTarget.style.setProperty("--tile-py", `${y * 100}%`);
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.setProperty("--tile-rx", "0deg");
+                event.currentTarget.style.setProperty("--tile-ry", "0deg");
+                activate(-1);
+              }}
               onFocus={() => activate(i)}
               onBlur={() => activate(-1)}
               onClick={() => activate(i)}
