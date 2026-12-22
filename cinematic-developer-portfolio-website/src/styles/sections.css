@@ -297,6 +297,35 @@
 }
 
 /* Material swatches remain visible even if WebGL is unavailable. */
+
+.material-tile__logo {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: clamp(3.4rem, 6.2vw, 5.6rem);
+  height: clamp(3.4rem, 6.2vw, 5.6rem);
+  object-fit: contain;
+  opacity: 0.94;
+  filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.32));
+  transform: translate(-50%, -50%);
+  transition: transform 0.45s var(--ease), opacity 0.35s ease;
+}
+.material-tile:hover .material-tile__logo,
+.material-tile.is-active .material-tile__logo,
+.material-tile:focus-visible .material-tile__logo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.material-tile__logo--web {
+  left: 43%;
+  width: clamp(2.8rem, 5vw, 4.5rem);
+}
+.material-tile__logo--css {
+  left: 65%;
+  width: clamp(2.8rem, 5vw, 4.5rem);
+}
+
 .material-tile__visual {
   overflow: hidden;
   isolation: isolate;
